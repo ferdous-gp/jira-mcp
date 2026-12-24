@@ -1,0 +1,16 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "node": {
+            "approve": true
+        }
+    },
+    "chat.mcp.serverSampling": {
+        "jira-mcp/.vscode/mcp.json: jira": {
+            "allowedModels": [
+                "copilot/auto",
+                "copilotcli/auto",
+                "agent-host-copilotcli:claude-sonnet-5.5"
+            ]
+        }
+    }
+}

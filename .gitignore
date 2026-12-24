@@ -1,0 +1,5 @@
+*.md
+*.pdf
+*.xlsx
+.vscode/.jira_token
+!docs/progress/*.md

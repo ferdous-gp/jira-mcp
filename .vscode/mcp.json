@@ -1,0 +1,32 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "jira-url",
+      "description": "Jira Cloud URL (for example, https://your-company.atlassian.net)"
+    },
+    {
+      "type": "promptString",
+      "id": "jira-username",
+      "description": "Jira account email"
+    },
+    {
+      "type": "promptString",
+      "id": "jira-api-token",
+      "description": "Jira API token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "jira": {
+      "command": "uvx",
+      "args": ["--python", "3.12", "--with", "cryptography<46", "--with", "markdown-to-confluence==0.6.0", "mcp-atlassian==0.23.1"],
+      "env": {
+        "UV_SYSTEM_CERTS": "true",
+        "JIRA_URL": "${input:jira-url}",
+        "JIRA_USERNAME": "${input:jira-username}",
+        "JIRA_API_TOKEN": "${input:jira-api-token}"
+      }
+    }
+  }
+}
